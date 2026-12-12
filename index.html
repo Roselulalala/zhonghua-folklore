@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf8f2">
+<title>中国民俗词典 · 一词一俗，读懂中国</title>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="检索中国民俗词条与国家级非遗名录，按门类、地域和拼音查找民间信俗、节令、艺术与地方生活。附参考资料与田野观察问题。">
+<link rel="icon" href="./assets/seal.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="./assets/scroll.webp">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<noscript><a href="./lite.html">查阅 650 条民俗释义（纯文字版）</a>，或<a href="./national-catalogue.csv">下载国家级非遗名录</a>。</noscript>
+<a class="skip" href="#dictionary">跳至词条检索</a>
+<header><div class="wrap mast">
+<a href="#home" class="brand" aria-label="中国民俗词典首页"><span class="seal">俗</span>中国民俗词典</a>
+<nav id="nav" aria-label="主导航"><a href="#home">词典首页</a><a href="#dictionary">词条索引</a><a href="#topics">民俗专题</a><a href="#seasons">岁时长卷</a><a href="#about">关于词典</a></nav>
+<div class="access"><a class="lite" href="./lite.html">纯文字版</a><a class="saved" aria-label="我的收藏" href="#favorites"><i data-icon="bookmark"></i>我的收藏<b id="favorite-count">0</b></a></div>
+</div></header>
+<p id="error" hidden role="alert">词库还没加载好，可<a href="./lite.html">直接读纯文字版</a>，或<a href="./">重新载入</a>，或<a href="./national-catalogue.csv">下载国家级非遗名录</a>。</p>
+<main id="home">
+<section class="hero">
+<div class="painting"><img src="./assets/scroll.webp" alt="江南水乡舞龙图，词典插画" fetchpriority="high"></div>
+<div class="wrap hero-content">
+<div class="intro">
+<h1>一词一俗<span>，</span>读懂中国</h1>
+<p class="stats">收录 <b id="fact-folk">650</b> 条民俗释义<span>·</span><b id="fact-records">3,610</b> 条国家级非遗记录</p>
+<div class="search-box">
+<form id="hero-form" role="search"><i data-icon="search"></i><input type="search" id="hero-query" placeholder="搜词条、拼音或地域" aria-label="查词" maxlength="80" autocomplete="off" aria-controls="matches" aria-expanded="false" role="combobox" aria-autocomplete="list"><button type="submit" class="primary">查词</button></form>
+<div id="matches" role="listbox" hidden></div>
+</div>
+<div class="popular"><span>推荐查阅</span><a href="#dictionary?scope=folklore&amp;edition=4" id="latest">新收 300 条</a><button data-search="东岳大帝">东岳大帝</button><button data-search="号子">号子</button><button data-search="妈祖">妈祖</button><button data-search="庙会">庙会</button></div>
+</div>
+</div>
+</section>
+<section id="categories" aria-label="民俗分类"><div class="wrap categories" id="cat-strip"></div></section>
+<section id="featured" class="wrap block">
+<div class="section-head"><h2>精选词条</h2><div class="tools"><button id="shuffle"><i data-icon="shuffle"></i>换一批</button><span class="sep"></span><a href="#dictionary">全部词条<i data-icon="grid"></i></a></div></div>
+<div class="features" id="features"></div>
+</section>
+<section id="topics" class="wrap block">
+<div class="section-head"><h2>民俗专题</h2><a class="minor" href="#dictionary?scope=folklore&amp;edition=4">本次增补 <span id="addedCount"></span> <i data-icon="book"></i></a></div>
+<div id="reading-list" class="reading-list"></div>
+<div id="topic-list" class="topic-grid"></div>
+</section>
+<section id="seasons" class="season-area"><div class="wrap block">
+<div class="section-head"><h2>岁时长卷</h2><div class="season-tabs" aria-label="四季"><button data-season="0">春</button><button data-season="1">夏</button><button data-season="2">秋</button><button data-season="3">冬</button></div></div>
+<div id="season-body"></div>
+<p class="note">节气按公历月份与太阳黄经排列，节俗按常见时节归类。地方会期以资料所记为例。<a href="#entry=solar-terms">查阅二十四节气</a></p>
+</div></section>
+<section class="wrap about block" id="about">
+<h2>关于词典</h2><div><p id="about-copy"></p><p>词条末尾列出资料出处与延伸阅读。地方传说按讲述地和文本记录介绍，田野问题供读者观察、访谈时使用。插画为主题示意。</p>
+<div class="tools"><a href="./lite.html">纯文字版</a><button data-sources><i data-icon="book"></i>资料来源与图像署名</button><a href="./national-catalogue.csv" download><i data-icon="download"></i>下载完整名录 CSV</a></div></div>
+</section>
+</main>
+<main id="dictionary" class="wrap page" hidden>
+<div class="section-head"><h2 id="dict-title">词条索引</h2><div class="tools"><button id="random"><i data-icon="shuffle"></i>随机一条</button><span class="sep"></span><button id="download"><i data-icon="download"></i>导出结果</button></div></div>
+<div class="toolbar"><label class="search-inline"><i data-icon="search"></i><input id="query" type="search" placeholder="名称、拼音、地区、编号或关键词" maxlength="80" autocomplete="off" aria-label="检索词条"></label>
+<select id="region" aria-label="地域"></select><select id="sort" aria-label="排序"><option value="">推荐排序</option><option value="pinyin">拼音 A–Z</option></select></div>
+<div class="types" aria-label="内容类型"><button data-scope="all">全部<span></span></button><button data-scope="folklore">民俗释义<span></span></button><button data-scope="catalogue">非遗名录<span></span></button></div>
+<div class="refine">
+<select id="category" aria-label="按门类浏览"></select><select id="batch" aria-label="公布批次" hidden><option value="">全部批次</option><option value="2006">第一批 2006</option><option value="2008">第二批 2008</option><option value="2011">第三批 2011</option><option value="2014">第四批 2014</option><option value="2021">第五批 2021</option></select>
+<select id="edition" aria-label="按收录版本筛选"></select>
+<button id="number" hidden></button>
+<button id="clear" class="minor" hidden>重置筛选</button>
+</div>
+<p id="catalog-note" class="note" hidden></p>
+<div class="results-bar"><span id="results-count" aria-live="polite"></span><div class="viewmode"><button data-layout="cards" aria-label="卡片模式"><i data-icon="grid"></i></button><button data-layout="list" aria-label="列表模式"><i data-icon="list"></i></button></div></div>
+<div id="results"></div>
+<div id="empty" hidden><i data-icon="book"></i><h3></h3><p></p><button class="primary" data-browse>浏览全部词条</button></div>
+<nav id="pages" aria-label="分页"></nav>
+</main>
+<main id="topic-page" class="wrap page" hidden></main>
+<footer><div class="wrap"><a class="brand" href="#home"><span class="seal">俗</span>中国民俗词典</a><small>收藏仅保存在此浏览器</small><a href="#home">返回首页</a></div></footer>
+<dialog id="reader" aria-labelledby="reader-title"><div id="reading"></div><div role="status" class="toast"></div></dialog>
+<div id="status" role="status" class="toast"></div>
+</body>
+</html>
